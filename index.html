@@ -16,6 +16,7 @@ button:active{transform:translateY(2px) rotate(-1deg)}
 button:focus-visible{outline:3px dashed var(--red);outline-offset:3px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#keep[hidden]+#send{display:none!important}
 </style>
 </head>
 <body>
@@ -75,7 +76,7 @@ h1 s{color:#999;font-size:.62em;text-decoration-thickness:4px;margin-right:.2em}
 #msg{text-align:center;margin:8px 0 0;min-height:1.5em}
 </style>
 <div id="res" class="ov" hidden><div id="paper" role="dialog" aria-label="おみくじの結果"><p id="num"></p><p id="luck"></p><p id="say"></p><dl id="ls"></dl><div class="row"><button id="again" class="main">納得いかない</button><button id="copy">文をコピー</button><button id="img">画像にする</button><button id="close">受け入れる</button></div></div></div>
-<div id="ph" class="ov" hidden><div role="dialog" aria-label="画像"><img id="pic" alt="おみくじの結果の画像"><p id="msg" role="status"></p><div class="row"><button id="keep">保存する</button><button id="pc">とじる</button></div></div></div>
+<div id="ph" class="ov" hidden><div role="dialog" aria-label="画像"><img id="pic" alt="おみくじの結果の画像"><p id="msg" role="status"></p><div class="row"><button id="keep">保存する</button><button id="send" hidden>共有する</button><button id="pc">とじる</button></div></div></div>
 
 <script>
 {
@@ -142,11 +143,14 @@ $('img').onclick=()=>{
  o.toBlob(b=>{blob=b;$('keep').hidden=!b;if(b){if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);$('pic').src=url;$('msg').textContent=''}else $('msg').textContent='失敗しました。もう一回どうぞ';$('ph').hidden=false;$(b?'keep':'pc').focus({preventScroll:true})},'image/png');
 };
 $('pc').onclick=()=>{$('ph').hidden=true;$('img').focus({preventScroll:true})};
+// Androidは共有メニューも出せる（Google フォトやLINEにそのまま送れる）
+if(!window.claude&&/Android/.test(navigator.userAgent)&&navigator.canShare?.({files:[new File(['x'],'a.png',{type:'image/png'})]}))$('send').hidden=false;
+$('send').onclick=async()=>{if(!blob)return;try{await navigator.share({files:[new File([blob],'omikuji-'+Date.now()+'.png',{type:'image/png'})]})}catch(e){if(e?.name!=='AbortError')$('msg').textContent='共有できませんでした。「保存する」を使ってください'}};
 $('keep').onclick=async()=>{
  const fn='zatsu-mikuji-'+Date.now()+'.png',ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1),hand='画像を長押し（パソコンは右クリック）して保存してください';
  try{if(window.claude){if(!dl){$('msg').textContent=hand;return}await dl.save({filename:fn,data:blob});$('msg').textContent='保存しました';return}
   const f=new File([blob],fn,{type:'image/png'});if(ios&&navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});return}
-  const a=document.createElement('a');a.href=url;a.download=fn;document.body.append(a);a.click();a.remove();$('msg').textContent='ダウンロードに保存しました'}catch(e){$('msg').textContent=e?.name==='AbortError'?'':hand}
+  const a=document.createElement('a');a.href=url;a.download=fn;document.body.append(a);a.click();a.remove();$('msg').textContent=/Android/.test(navigator.userAgent)?'保存しました。フォトアプリの「Download」フォルダでも見られます':'ダウンロードに保存しました'}catch(e){$('msg').textContent=e?.name==='AbortError'?'':hand}
 };
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('ph').hidden)$('pc').click();else if(!$('res').hidden)close()}});
 }
