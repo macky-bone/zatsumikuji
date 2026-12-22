@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>雑みくじ</title>
+<meta name="claude:search" content="中身がとことん適当なおみくじ。ノートに描いた落書きの箱を振ると、「大吉の隣」「在庫切れ」のような運勢と、役に立たない一言が毎回ちがう組み合わせで出てくる。文のコピーや画像での保存ができるジョークの占い。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yomogi&family=Yusei+Magic&display=swap">
+<style>
+:root{color-scheme:light;--ink:#222;--red:#e0322b;--mk:"Yusei Magic","Hiragino Maru Gothic ProN",sans-serif;--hw:"Yomogi","Klee One","Hiragino Maru Gothic ProN",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:400 18px/1.5 var(--hw);-webkit-text-stroke:.35px;overflow:hidden;background:#fdfdf8 linear-gradient(#bcd9ee 0 1.5px,transparent 1.5px) 0 14px/100% 34px}
+button{font:400 18px/1.2 var(--mk);-webkit-text-stroke:0;color:var(--ink);background:#fff;border:3px solid var(--ink);cursor:pointer;min-height:48px;padding:6px 18px;touch-action:manipulation;border-radius:18px 9px 22px 8px/9px 20px 8px 18px}
+button:active{transform:translateY(2px) rotate(-1deg)}
+button:focus-visible{outline:3px dashed var(--red);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#app{height:100%;max-width:640px;margin:auto;display:flex;flex-direction:column;align-items:center;padding:14px 16px max(16px,env(safe-area-inset-bottom,0px));gap:6px;position:relative}
+h1{margin:0;font:400 clamp(30px,9vw,50px)/1.1 var(--mk);-webkit-text-stroke:0;transform:rotate(-2deg)}
+h1 s{color:#999;font-size:.62em;text-decoration-thickness:4px;margin-right:.2em}
+#talk{margin:0;text-align:center;min-height:1.5em}
+#box{flex:1;min-height:0;width:100%;cursor:pointer;overflow:visible}
+#go{background:var(--red);color:#fff;font-size:24px;min-height:62px;width:min(320px,100%)}
+#sound{position:absolute;right:10px;bottom:max(20px,env(safe-area-inset-bottom,0px));font-size:14px;padding:2px 9px;min-height:44px;border-width:2px}
+@media(max-width:480px){h1 s{display:block;margin:0 0 2px;line-height:1}h1{text-align:center;font-size:min(9.6vw,40px);white-space:nowrap}.row button{padding:4px 10px}#paper{padding-inline:14px}#go{width:auto;flex:none;align-self:flex-start;min-width:min(68%,240px)}}
+.shake #bx{animation:sh .16s 6 alternate}
+#bx{transform-origin:200px 250px}
+@keyframes sh{0%{transform:rotate(-9deg) translateY(-14px)}100%{transform:rotate(9deg) translateY(12px)}}
+#st{transform:translateY(96px)}
+.out #st{transform:none;transition:transform .35s cubic-bezier(.3,1.7,.6,1)}
+</style>
+<div id="app">
+  <h1><s>ありがたい</s>雑みくじ</h1>
+  <p id="talk">箱を押すと、紙が出ます。それだけです。</p>
+  <svg id="box" viewBox="0 36 400 352" aria-hidden="true">
+    <defs><filter id="w" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence baseFrequency=".018" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter></defs>
+    <g filter="url(#w)" fill="none" stroke="#222" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+      <g stroke="#e0322b" stroke-width="11"><path d="M10 96Q56 82 112 92M22 122H102M34 98L30 236M88 96L94 232"/></g><path d="M14 240H112" stroke-width="4"/><text x="60" y="262" text-anchor="middle" font-size="17" fill="#222" stroke="none">とりい（赤）</text>
+      <path d="M318 330q-16-34 14-38q24-2 30 22q14 4 24-4q-4 30-30 32zM330 304h2M318 312l-14 5l13 3M334 343v14M348 343v14" stroke-width="4"/><text x="346" y="380" text-anchor="middle" font-size="17" fill="#222" stroke="none">見てるハト</text>
+      <path d="M322 66q-22 2-20 18q-18 6-6 18h74q16-12-2-20q-2-20-24-16" stroke-width="4"/><path d="M340 120l-8 14M356 118l-6 12" stroke-width="3"/>
+      <path d="M70 330q8-16 18 0M100 344q8-16 18 0" stroke-width="3"/>
+    </g>
+    <g id="bx"><g filter="url(#w)" stroke="#222" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+      <g id="st"><path d="M190 44H212V190H190Z" fill="#f4d9a6"/><path d="M190 44H212V66H190Z" fill="#e0322b"/><text id="sn" x="201" y="96" text-anchor="middle" font-size="19" stroke="none" fill="#222">？</text></g>
+      <path d="M130 142L272 136L284 344L122 350Z" fill="#fff"/><path d="M130 142L272 136L270 160L128 166Z" fill="#ddd"/><path d="M186 146H216V155H186Z" fill="#222"/>
+      <path d="M240 170L268 330M252 168L278 318M228 172L254 336" stroke-width="2.5" stroke="#aaa"/>
+      <path d="M170 262q8-10 16 0M216 260q8-10 16 0M188 288q14 16 28-2" fill="none" stroke-width="5"/>
+    </g><text x="200" y="222" text-anchor="middle" font-size="39" fill="#e0322b" transform="rotate(-4 200 222)">雑みくじ</text><text x="206" y="330" text-anchor="middle" font-size="16" fill="#222" transform="rotate(3 206 330)">※段ボール製</text></g>
+  </svg>
+  <button id="go">引く</button>
+  <button id="sound">音あり</button>
+</div>
+
+<style>
+.ov{position:fixed;inset:0;display:grid;place-items:center;padding:14px;overflow:auto;background:rgba(40,40,40,.62)}
+#paper{background:#fffef6;border:4px solid var(--ink);border-radius:6px 14px 5px 18px/16px 6px 14px 5px;width:min(460px,100%);padding:14px 20px 18px;animation:pp .4s cubic-bezier(.3,1.5,.6,1)}
+@keyframes pp{0%{transform:translateY(60px) rotate(9deg) scale(.5);opacity:0}100%{transform:none;opacity:1}}
+#num{text-align:center;margin:0;font-size:16px}
+#luck{text-align:center;margin:2px 0 4px;font:400 60px/1.1 var(--mk);-webkit-text-stroke:0;color:var(--red);transform:rotate(-2deg);word-break:keep-all;overflow-wrap:anywhere}
+#say{margin:0 0 10px;text-align:center;font-size:18px;word-break:auto-phrase;text-wrap:balance}
+#ls{margin:0;border-top:3px solid var(--ink)}
+#ls div{display:grid;grid-template-columns:88px minmax(0,1fr);gap:8px;border-bottom:2px dashed #aaa;padding:5px 0;font-size:17px;line-height:1.35}
+#ls dt{font-family:var(--mk);-webkit-text-stroke:0}
+#ls dd{margin:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:13px}
+.row button{font-size:16px;padding:4px 13px}
+.row .main{flex:1 1 100%;background:var(--red);color:#fff;font-size:20px;min-height:54px}
+#ph{background:rgba(40,40,40,.9);color:#fff;z-index:3}
+#pic{display:block;margin:auto;max-width:100%;max-height:calc(100vh - 170px);max-height:calc(100dvh - 170px)}
+#msg{text-align:center;margin:8px 0 0;min-height:1.5em}
+</style>
+<div id="res" class="ov" hidden><div id="paper" role="dialog" aria-label="おみくじの結果"><p id="num"></p><p id="luck"></p><p id="say"></p><dl id="ls"></dl><div class="row"><button id="again" class="main">納得いかない</button><button id="copy">文をコピー</button><button id="img">画像にする</button><button id="close">受け入れる</button></div></div></div>
+<div id="ph" class="ov" hidden><div role="dialog" aria-label="画像"><img id="pic" alt="おみくじの結果の画像"><p id="msg" role="status"></p><div class="row"><button id="keep">保存する</button><button id="pc">とじる</button></div></div></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),rnd=a=>a[Math.random()*a.length|0];
+/* ---------- 中身。足したいときは「／」で区切って書き足すだけ ---------- */
+const L=s=>s.split('／');
+const LUCK=L('大吉／大吉の隣／中吉（ぬるめ）／小吉×3／末吉さん／吉（仮）／多分、吉／凶／凶だけど誤差／大凶（元気）／大根／ちくわ／在庫切れ／未定／読めない／半額／普通／無／惜しい／審議中／吉っぽい何か／大吉（だった）／だい…きち？／凶（返品可）');
+const NUM=L('第3番／第8億番／第√2番／第ネギ番／第0番／第だいたい40番／第108.5番／第11番のはず／第「あ」番／第何番だっけ／第1番（2枚目）／番号は床に落ちてた');
+const SAY=L('がんばれ。がんばらなくてもいい。どっちでもいい。／ここまで読んだの、えらい。まだ1行目だけど。／書くことがないので、これで埋めます。／細かいことは神に聞け。私は紙だ。／運勢より、まず机の上を片付けろ。／この紙を信じるな。この紙も信じてない。／いいことも悪いこともある。ほら当たった。／担当者が帰ったので、以上です。／大事なことを書こうとして、忘れた。／今日いちばんの山場は、もう終わった。／あなたは今、おみくじを読んでいる。（的中）／だいじょうぶ。根拠はない。／悩みは半分になる。増えるときは倍。／明日のことは、明日の紙がなんとかする。／引いた瞬間がピーク。／神様も「えっ」て言ってた。／とりあえず座れ。もう座ってるなら立て。／良くも悪くも、昼。／これ書いてる人、いま眠い。／信じる者は、まあ、信じてる。');
+const ITEM={
+'願いごと':L('かなう。別の人のが／順番待ち、48,000人目／だいたいかなう。だいたいとは言った／かなうが、すごく地味／神様いま昼休み／声が小さくて聞こえなかった／抽選に外れました／ネギならもらえる／もうかなってる。よく見ろ／字が汚くて読めなかった／かなった夢を見る／前向きに検討する（しない）'),
+'待ち人':L('来るが、知らんおじさん／来ない。寝てる／来たけど帰った／向こうも待ってる。詰んだ／宅配便なら来る／裏口から来る／猫が来る／来る。めっちゃ来る。多い／先週来てた／駅で迷ってる／「5分で着く」（40分）／来るけど、ずっとスマホ見てる'),
+'なくし物':L('冷蔵庫の中／出る。別のが／手に持ってる／最初からなかった／カバンの、あの変なポケット／見つけた瞬間いらなくなる／靴下の片方は旅に出た／もう買え／さっき踏んだ／出るけど、ぬれてる／妖精が使ってる／買い直した次の日に出る'),
+'お金':L('5円拾う。10円落とす／財布がレシートで分厚い／お釣りが全部1円玉／入る。出るほうが速い／ポイントが昨日切れた／クーポンを家に忘れる／「お得」に負ける／貯金箱が開かない／ある。ないだけで／レジ前の羊羹を買う／割り勘で端数を払う役／ビンゴで変なタオルが当たる'),
+'恋愛':L('鳩にモテる／目が合う。鏡だった／「いい人なんだけどね」／手が触れる。ATMの列で／既読はつく／告白する前に店が閉まる／犬のほうが人気／運命の人と服がかぶって気まずい／来世に期待。来世はセミ／寝ぐせを直せ。話はそれから／うまくいく。知らんけど／いい感じのとき、くしゃみが出る'),
+'体':L('足の小指をぶつける／伸びをすると変な音がする／野菜を見ろ。見るだけでもいい／くしゃみが途中で消える／元気。理由は不明／階段で急に老いる／よく寝ろ。以上／会議中にしゃっくり／肩が重い。カバンのせい／水を飲め／あくびがうつる／立ち上がるとき声が出る'),
+'仕事・勉強':L('やってる感は出てる／上書き保存を忘れる／会議が会議を生む／「了解です」で乗り切れ／名前を呼ばれるが別の人／明日の自分は優秀らしい／パソコンが固まる。心も固まる／ほめられる。人違い／進む。となりの人のが／ペンのキャップがなくなる／消しゴムを借りて返し忘れる／勉強の前に部屋が片付く'),
+'おでかけ':L('近所のスーパーが吉／方角は「あっち」／着いたら定休日／充電器を忘れる／布団の中が絶景／傘を持てば晴れる／お土産を自分で食べる／迷子。でも楽しそう／乗ったバスが車庫に帰る／写真が全部ブレてる／遠くの町で、いつものチェーン店に入る／出発がピーク'),
+'幸運の品':L('ぬるい麦茶／片方だけの手袋／知らない鍵／輪ゴム（3本）／去年のカレンダー／半分のきゅうり／書けないボールペン／ちくわ／謎のネジ／父の靴下／開かないジャム／だれかの消しゴム'),
+'幸運の色':L('透明／濃いめの白／カレー色／紺か黒か分からん色／見たことない色／画面が消えたときの黒／ちょっと寒い色／実家のカーテンの色')
+};
+const AGAIN=L('納得いかない／引き直す（ずるい）／もう一回だけ／大吉が出るまでやる気だ／おみくじの気持ちも考えて／もう運勢とかじゃない／暇なの？／箱がからっぽになりそう／まだ引く');
+const TALK=L('箱を押すと、紙が出ます。それだけです。／さっきのは練習ということで。／引き直しても人生は同じです。／ハトも心配しています。／段ボールがへたってきました。／もう中身は適当です。最初からですが。');
+
+let n=0,busy=false,cur=null,last={},sound=true;try{sound=localStorage.getItem('omikuji-sound')!=='0'}catch(e){}
+const pick=(k,a)=>{let v;do v=rnd(a);while(v===last[k]);last[k]=v;return v};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function make(){
+ const ks=Object.keys(ITEM).slice(0,8).sort(()=>Math.random()-.5).slice(0,4).concat(rnd(['幸運の品','幸運の色']));
+ return{luck:pick('luck',LUCK),num:pick('num',NUM),say:pick('say',SAY),ls:ks.map(k=>[k,pick(k,ITEM[k])])};
+}
+async function draw(){
+ if(busy)return;busy=true;$('res').hidden=true;$('go').disabled=true;const b=$('box').classList;b.remove('out');cur=make();$('sn').textContent=rnd([...'吉凶根無？ネ半眠']);void $('box').getBoundingClientRect();
+ b.add('shake');rattle();await wait(1000);b.remove('shake');b.add('out');pon();await wait(600);
+ n++;$('num').textContent=cur.num;$('luck').textContent=cur.luck;$('luck').style.fontSize=cur.luck.length>6?'40px':cur.luck.length>4?'46px':'';$('say').textContent=cur.say;
+ $('ls').replaceChildren(...cur.ls.map(([k,v])=>{const d=document.createElement('div'),t=document.createElement('dt'),e=document.createElement('dd');t.textContent=k;e.textContent=v;d.append(t,e);return d}));
+ $('again').textContent=AGAIN[Math.min(n-1,AGAIN.length-1)];$('copy').textContent='文をコピー';$('res').hidden=false;$('res').scrollTop=0;$('paper').style.animation='none';void $('paper').offsetWidth;$('paper').style.animation='';
+ $('go').disabled=false;busy=false;$('again').focus({preventScroll:true});
+}
+const close=()=>{$('res').hidden=true;$('box').classList.remove('out');$('talk').textContent=TALK[Math.min(n,TALK.length-1)];$('go').focus({preventScroll:true})};
+$('go').onclick=$('box').onclick=$('again').onclick=draw;$('close').onclick=close;
+$('copy').onclick=async()=>{const t=`【雑みくじ】${cur.num}\n${cur.luck}\n${cur.say}\n`+cur.ls.map(([k,v])=>`${k}：${v}`).join('\n');try{await navigator.clipboard.writeText(t);$('copy').textContent='した'}catch(e){getSelection().selectAllChildren($('ls'));$('copy').textContent='選択だけした'}};
+
+/* ---------- 音 ---------- */
+let ac,out;function au(){if(!sound)return null;try{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();out=ac.createDynamicsCompressor();out.connect(ac.destination)}if(ac.state!=='running')ac.resume();return ac}catch(e){return null}}
+for(const e of['pointerup','touchend','click'])addEventListener(e,()=>au(),{passive:true});
+function bp(ty,a,b,t,d,v){const o=ac.createOscillator(),g=ac.createGain();t+=ac.currentTime+.005;o.type=ty;o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(b,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0006,t+d);o.connect(g).connect(out);o.start(t);o.stop(t+d+.02)}
+const rattle=()=>{if(au())for(let i=0;i<14;i++)bp('square',900+Math.random()*900,500,i*.068,.03,.1)},pon=()=>{if(au()){bp('sine',300,900,0,.1,.4);bp('sawtooth',392,370,.38,.3,.12);bp('sawtooth',311,180,.68,.5,.12)}};
+const snd=()=>$('sound').textContent=sound?'音あり':'音なし';$('sound').onclick=()=>{sound=!sound;try{localStorage.setItem('omikuji-sound',sound?'1':'0')}catch(e){}snd();if(sound&&au())bp('sine',300,900,0,.1,.4)};snd();
+
+/* ---------- 画像 ---------- */
+let blob=null,url='',dl=null;window.claude?.use?.('downloads').then(d=>dl=d).catch(()=>{});
+$('img').onclick=()=>{
+ const o=document.createElement('canvas'),g=o.getContext('2d'),W=1080,H=1300,M='"Yusei Magic","Hiragino Maru Gothic ProN",sans-serif',Y='"Yomogi","Klee One","Hiragino Maru Gothic ProN",sans-serif';o.width=W;o.height=H;
+ g.fillStyle='#fdfdf8';g.fillRect(0,0,W,H);g.fillStyle='#bcd9ee';for(let y=50;y<H;y+=62)g.fillRect(0,y,W,3);
+ const wob=(x,y,w,h)=>{g.beginPath();const p=[[x,y],[x+w,y],[x+w,y+h],[x,y+h],[x,y]];g.moveTo(x,y);for(let i=1;i<5;i++){const[a,b]=p[i-1],[c,d]=p[i];for(let k=1;k<=8;k++)g.lineTo(a+(c-a)*k/8+(Math.random()-.5)*9,b+(d-b)*k/8+(Math.random()-.5)*9)}g.closePath()};
+ g.lineJoin='round';wob(70,70,W-140,H-200);g.fillStyle='#fffef6';g.fill();g.strokeStyle='#222';g.lineWidth=9;g.stroke();
+ const t=(s,x,y,z,f,c,w)=>{g.font=z+'px '+f;const m=g.measureText(s).width;if(m>w){z*=w/m;g.font=z+'px '+f}g.fillStyle=c;g.fillText(s,x,y)};
+ g.textBaseline='middle';g.textAlign='center';t(cur.num,W/2,130,38,Y,'#222',800);g.save();g.translate(W/2,265);g.rotate(-.035);t(cur.luck,0,0,170,M,'#e0322b',840);g.restore();
+ // 長い一言は「。」で2行に
+ const ps=cur.say.match(/[^。]+。?（?[^。）]*）?/g)||[cur.say];g.font='42px '+Y;let a=[cur.say];if(g.measureText(cur.say).width>820&&ps.length>1){const h=Math.ceil(ps.length/2);a=[ps.slice(0,h).join(''),ps.slice(h).join('')]}a.forEach((s,i)=>t(s,W/2,430+(i-(a.length-1)/2)*56,42,Y,'#222',850));
+ g.fillStyle='#222';g.fillRect(120,505,W-240,6);cur.ls.forEach(([k,v],i)=>{const y=570+i*115;g.textAlign='left';t(k,125,y,39,M,'#222',255);t(v,400,y,40,Y,'#222',560);g.strokeStyle='#aaa';g.lineWidth=4;g.setLineDash([14,12]);g.beginPath();g.moveTo(120,y+58);g.lineTo(W-120,y+58);g.stroke();g.setLineDash([])});
+ g.textAlign='center';t('雑みくじ',W/2,H-62,46,M,'#222',800);
+ o.toBlob(b=>{blob=b;$('keep').hidden=!b;if(b){if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);$('pic').src=url;$('msg').textContent=''}else $('msg').textContent='失敗しました。もう一回どうぞ';$('ph').hidden=false;$(b?'keep':'pc').focus({preventScroll:true})},'image/png');
+};
+$('pc').onclick=()=>{$('ph').hidden=true;$('img').focus({preventScroll:true})};
+$('keep').onclick=async()=>{
+ const fn='zatsu-mikuji-'+Date.now()+'.png',ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1),hand='画像を長押し（パソコンは右クリック）して保存してください';
+ try{if(window.claude){if(!dl){$('msg').textContent=hand;return}await dl.save({filename:fn,data:blob});$('msg').textContent='保存しました';return}
+  const f=new File([blob],fn,{type:'image/png'});if(ios&&navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});return}
+  const a=document.createElement('a');a.href=url;a.download=fn;document.body.append(a);a.click();a.remove();$('msg').textContent='ダウンロードに保存しました'}catch(e){$('msg').textContent=e?.name==='AbortError'?'':hand}
+};
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('ph').hidden)$('pc').click();else if(!$('res').hidden)close()}});
+}
+</script>
+</body>
+</html>
